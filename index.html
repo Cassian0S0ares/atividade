@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central de Ocorrências - DOM e Eventos</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Projeto 01</p>
+      <h1>Central de Ocorrências</h1>
+      <p>Funções, DOM, eventos e formulários sem framework.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="contador-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Exercício 1</p>
+          <h2 id="contador-title">Contador de intervenções</h2>
+        </div>
+        <strong id="contador" class="metric" aria-live="polite">0</strong>
+      </div>
+      <div class="actions">
+        <button id="btn-somar" type="button">Registrar intervenção</button>
+        <button id="btn-resetar" type="button" class="secondary">Zerar contador</button>
+      </div>
+      <p id="mensagem-contador" class="message">Implemente os eventos dos botões no arquivo <code>js/app.js</code>.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="form-title">
+      <p class="eyebrow">Exercício 2</p>
+      <h2 id="form-title">Registro de ocorrência</h2>
+      <form id="form-ocorrencia" novalidate>
+        <div class="field-grid">
+          <label>
+            Equipamento
+            <input id="equipamento" name="equipamento" type="text" placeholder="Ex.: CNC-02">
+          </label>
+          <label>
+            Prioridade
+            <select id="prioridade" name="prioridade">
+              <option value="">Selecione</option>
+              <option value="baixa">Baixa</option>
+              <option value="media">Média</option>
+              <option value="alta">Alta</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Descrição
+          <textarea id="descricao" name="descricao" rows="3" placeholder="Descreva o problema observado"></textarea>
+        </label>
+        <button type="submit">Adicionar ocorrência</button>
+        <p id="erro-form" class="error" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="lista-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Exercício 3</p>
+          <h2 id="lista-title">Acompanhamento</h2>
+        </div>
+        <label class="filter-label">
+          Exibir
+          <select id="filtro-status">
+            <option value="todos">Todos</option>
+            <option value="aberta">Abertas</option>
+            <option value="concluida">Concluídas</option>
+          </select>
+        </label>
+      </div>
+      <ul id="lista-ocorrencias" class="occurrence-list" aria-live="polite"></ul>
+      <p id="lista-vazia" class="message">Nenhuma ocorrência cadastrada.</p>
+    </section>
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
